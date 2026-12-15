@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Hobby Brinquedos - Pedido Online</title>
+<meta name="claude:search" content="Página curta de redirecionamento para o catálogo de pedidos online da Hobby Brinquedos (lojistas). Mostra a logo e uma mensagem de carregamento por uma fração de segundo e encaminha automaticamente para o link pessoal do cliente no Google Apps Script, preservando o token. Serve como capa de compartilhamento no WhatsApp com a logo do trenzinho da Hobby.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hobby Brinquedos — Pedido Online">
+<meta property="og:description" content="Produtos, quantidades e promoções em um só lugar. Toque para abrir seu catálogo de pedidos.">
+<meta property="og:image" content="https://raphaelseneme-code.github.io/hobby-pedido/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://raphaelseneme-code.github.io/hobby-pedido/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hobby Brinquedos — Pedido Online">
+<meta name="twitter:description" content="Produtos, quantidades e promoções em um só lugar.">
+<meta name="twitter:image" content="https://raphaelseneme-code.github.io/hobby-pedido/og-image.png">
+<link rel="icon" href="app-icon.png">
+<style>
+  :root{ --navy:#14213d; --gold:#ffc928; }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0; display:flex; align-items:center; justify-content:center;
+    min-height:100vh; background:var(--navy);
+    font-family:"Segoe UI",Roboto,Arial,sans-serif; color:#fff; text-align:center;
+    padding:24px;
+  }
+  .wrap{max-width:360px;}
+  img.logo{width:140px; height:auto; margin-bottom:22px;}
+  h1{font-size:1.25rem; margin:0 0 10px;}
+  p{font-size:0.95rem; color:#c7cedd; margin:0 0 18px; line-height:1.4;}
+  .spin{
+    width:28px; height:28px; margin:0 auto 18px; border-radius:50%;
+    border:3px solid rgba(255,255,255,.25); border-top-color:var(--gold);
+    animation:sp 0.8s linear infinite;
+  }
+  @keyframes sp{to{transform:rotate(360deg);}}
+  a.manual{color:var(--gold); font-weight:600; text-decoration:none;}
+  a.manual:hover{text-decoration:underline;}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>
+(function(){
+  var DEST = 'https://script.google.com/macros/s/AKfycbyu1I3mm7AkYs7OaTM0Xfi364RzHvYS8i4R9G8xwj7wDG9WTK-7N8strlh9ykwmWEdUvg/exec';
+  var full = DEST + window.location.search;
+  window.__HOBBY_DEST__ = full;
+  // redireciona assim que possível; pequeno atraso para o rastreador de preview nao importa (nao executa JS)
+  location.replace(full);
+})();
+</script>
+<noscript>
+<meta http-equiv="refresh" content="0;url=https://script.google.com/macros/s/AKfycbyu1I3mm7AkYs7OaTM0Xfi364RzHvYS8i4R9G8xwj7wDG9WTK-7N8strlh9ykwmWEdUvg/exec">
+</noscript>
+</head>
+<body>
+<div class="wrap">
+  <img class="logo" src="app-icon.png" alt="Hobby Brinquedos">
+  <div class="spin"></div>
+  <h1>Abrindo seu catálogo...</h1>
+  <p>Se a página não abrir sozinha em alguns segundos, toque no link abaixo.</p>
+  <a class="manual" id="manualLink" href="#">Abrir catálogo de pedidos</a>
+</div>
+<script>
+  try { document.getElementById('manualLink').href = window.__HOBBY_DEST__; } catch(e){}
+</script>
+</body>
+</html>
